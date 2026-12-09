@@ -288,7 +288,7 @@ void ds5000_state::ds5000(machine_config &config)
 	m_c355spr->set_color_base(0x1000);
 //  m_c355spr->set_external_prifill(true);
 
-	screen_device &screen(SCREEN(config, "screen", SCREEN_TYPE_RASTER));
+	screen_device &screen(SCREEN(config, "screen"));
 	screen.set_refresh_hz(60);
 	screen.set_vblank_time(ATTOSECONDS_IN_USEC(0));
 	screen.set_size(64*8, 64*8);
@@ -301,7 +301,7 @@ void ds5000_state::ds5000(machine_config &config)
 	// sound hardware
 	SPEAKER(config, "mono").front_center();
 
-	C140(config, "c140", 49.152_MHz_XTAL / 384 / 6).add_route(ALL_OUTPUTS, "mono", 0.75); // 21.333kHz, copied from other Namco drivers
+	C140(config, "c140", 49.152_MHz_XTAL / 8 / 288).add_route(ALL_OUTPUTS, "mono", 0.75); // 21.333kHz, copied from other Namco drivers
 }
 
 

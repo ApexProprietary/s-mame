@@ -93,44 +93,52 @@ class pc9821_mate_a_state : public pc9821_state
 public:
 	pc9821_mate_a_state(const machine_config &mconfig, device_type type, const char *tag)
 		: pc9821_state(mconfig, type, tag)
-		, m_bios_view(*this, "bios_view")
 		, m_nvram(*this, "nvram")
 	{
 	}
 
-	void pc9821as(machine_config &config);
 	void pc9821ap2(machine_config &config);
 
 protected:
-	void pc9821as_map(address_map &map) ATTR_COLD;
 	void pc9821ap2_map(address_map &map) ATTR_COLD;
-	void pc9821as_io(address_map &map) ATTR_COLD;
+	void pc9821ap2_io(address_map &map) ATTR_COLD;
 
 	virtual void itf_43d_bank_w(offs_t offset, uint8_t data) override;
 	virtual void cbus_43f_bank_w(offs_t offset, uint8_t data) override;
 
+	virtual u8 kanji_bank_r() override;
+
 	virtual uint8_t kanji_r(offs_t offset) override;
 	virtual void kanji_w(offs_t offset, uint8_t data) override;
 
-private:
 	DECLARE_MACHINE_START(pc9821ap2);
 	DECLARE_MACHINE_RESET(pc9821ap2);
 
-	// Starting from Af
-	memory_view m_bios_view;
-
 	required_device<nvram_device> m_nvram;
+private:
 	std::unique_ptr<uint8_t[]> m_nvram_ptr;
 
 	void sram_init();
+};
 
-	// Ap, As, Ae only
-	u8 ext_sdip_data_r(offs_t offset);
-	void ext_sdip_data_w(offs_t offset, u8 data);
-	void ext_sdip_address_w(offs_t offset, u8 data);
-	void ext_sdip_access_w(offs_t offset, u8 data);
+// PC-9821Ap, As, Ae
+class pc9821as_state : public pc9821_mate_a_state
+{
+public:
+	pc9821as_state(const machine_config &mconfig, device_type type, const char *tag)
+		: pc9821_mate_a_state(mconfig, type, tag)
+		, m_ext_sdip(*this, "ext_sdip")
+	{
+	}
 
-	uint8_t m_ext_sdip[0x100]{}, m_ext_sdip_addr = 0;
+	void pc9821as(machine_config &config);
+protected:
+	void pc9821as_map(address_map &map) ATTR_COLD;
+	void pc9821as_io(address_map &map) ATTR_COLD;
+
+	virtual u8 kanji_bank_r() override;
+private:
+	required_device<pc98_ext_sdip_device> m_ext_sdip;
 };
 
 // CanBe
@@ -140,7 +148,6 @@ class pc9821_canbe_state : public pc9821_state
 public:
 	pc9821_canbe_state(const machine_config &mconfig, device_type type, const char *tag)
 		: pc9821_state(mconfig, type, tag)
-		, m_bios_view(*this, "bios_view")
 	{
 	}
 
@@ -159,8 +166,6 @@ protected:
 	virtual void cbus_43f_bank_w(offs_t offset, uint8_t data) override;
 
 private:
-	memory_view m_bios_view;
-
 	DECLARE_MACHINE_START(pc9821_canbe);
 	DECLARE_MACHINE_RESET(pc9821_canbe);
 

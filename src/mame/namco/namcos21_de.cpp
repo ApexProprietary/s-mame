@@ -198,7 +198,7 @@ void namco_de_pcbstack_device::device_add_mconfig(machine_config &config)
 	NAMCO_C139(config, m_sci);
 
 	// video hardware
-	SCREEN(config, m_screen, SCREEN_TYPE_RASTER);
+	SCREEN(config, m_screen);
 	m_screen->set_raw(38.76922_MHz_XTAL / 4 * 2, 616, 0, 496, 262 + 263, 0, 480); // x2 is for interlace
 	m_screen->set_screen_update(FUNC(namco_de_pcbstack_device::screen_update));
 	m_screen->set_palette(m_palette);
@@ -223,7 +223,7 @@ void namco_de_pcbstack_device::device_add_mconfig(machine_config &config)
 	MB87077(config, m_mb87077[0]);
 	MB87077(config, m_mb87077[1]);
 
-	C140(config, m_c140, 49.152_MHz_XTAL / 384 / 6);
+	C140(config, m_c140, 49.152_MHz_XTAL / 8 / 288);
 	m_c140->set_addrmap(0, &namco_de_pcbstack_device::c140_map);
 	m_c140->int1_callback().set_inputline(m_audiocpu, M6809_FIRQ_LINE);
 

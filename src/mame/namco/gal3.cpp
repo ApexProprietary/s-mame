@@ -652,7 +652,7 @@ void gal3_state::gal3(machine_config &config)
 	NVRAM(config, "nvmem", nvram_device::DEFAULT_ALL_0);
 
 	// video chain 1
-	screen_device &lscreen(SCREEN(config, "lscreen", SCREEN_TYPE_RASTER));
+	screen_device &lscreen(SCREEN(config, "lscreen"));
 	lscreen.set_refresh_hz(60);
 	lscreen.set_vblank_time(ATTOSECONDS_IN_USEC(0));
 	lscreen.set_size(64*8, 64*8);
@@ -680,7 +680,7 @@ void gal3_state::gal3(machine_config &config)
 	m_namcos21_dsp_c67[0]->set_renderer_tag("namcos21_3d_1");
 
 	// video chain 2
-	screen_device &rscreen(SCREEN(config, "rscreen", SCREEN_TYPE_RASTER));
+	screen_device &rscreen(SCREEN(config, "rscreen"));
 	rscreen.set_refresh_hz(60);
 	rscreen.set_vblank_time(ATTOSECONDS_IN_USEC(0));
 	rscreen.set_size(64*8, 64*8);
@@ -711,12 +711,12 @@ void gal3_state::gal3(machine_config &config)
 	SPEAKER(config, "speaker", 2).front();
 
 	// TODO: Total 5 of C140s in sound board, verified from gal3zlgr PCB - gal3 uses same board?
-	C140(config, m_c140_16g, 49152000 / 384 / 6);
+	C140(config, m_c140_16g, 49152000 / 8 / 288);
 	//m_c140_16g->set_addrmap(0, &gal3_state::c140_16g_map);    //to be verified
 	m_c140_16g->add_route(0, "speaker", 0.50, 0);
 	m_c140_16g->add_route(1, "speaker", 0.50, 1);
 
-	C140(config, m_c140_16a, 49152000 / 384 / 6);
+	C140(config, m_c140_16a, 49152000 / 8 / 288);
 	//m_c140_16a->set_addrmap(0, &gal3_state::c140_16a_map);    //to be verified
 	m_c140_16a->add_route(0, "speaker", 0.50, 0);
 	m_c140_16a->add_route(1, "speaker", 0.50, 1);

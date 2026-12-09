@@ -30,6 +30,7 @@ and a good number of capacitors and resistors.
 
 #include "emu.h"
 
+#include "ss9904.h"
 #include "subsino_io.h"
 
 #include "cpu/h8/h83048.h"
@@ -382,7 +383,7 @@ void subsino_kr_h8_state::modcart(machine_config &config)
 	SUBSINO_SG001(config, m_sg001[0], 0);
 	SUBSINO_SG001(config, m_sg001[1], 0);
 
-	screen_device &screen(SCREEN(config, "screen", SCREEN_TYPE_RASTER)); // TODO: verify once it works
+	screen_device &screen(SCREEN(config, "screen")); // TODO: verify once it works
 	screen.set_size(512, 256);
 	screen.set_visarea(0, 512-1, 0, 256-16-1);
 	screen.set_refresh_hz(60);
@@ -399,7 +400,7 @@ void subsino_kr_h8_state::modcart(machine_config &config)
 
 	SPEAKER(config, "mono").front_center();
 
-	// SS9804
+	SS9804(config, "ss9804", 32_MHz_XTAL).add_route(ALL_OUTPUTS, "mono", 1.0);
 }
 
 
@@ -442,9 +443,9 @@ ROM_START( coolbi )
 	ROM_LOAD32_BYTE( "cool_bi std u24 v100.u24", 0x000002, 0x100000, CRC(07bb7895) SHA1(cc1bbf5a99e48fcf13546fa90384039cbd8fe6af) )
 	ROM_LOAD32_BYTE( "cool_bi std u25 v100.u25", 0x000003, 0x100000, CRC(0cd41da8) SHA1(cba678d0be79da7c7079fe9cbfd929a78a5b946b) )
 
-	ROM_REGION( 0x400000, "ss9804", ROMREGION_ERASE00 )
-	ROM_LOAD( "u18", 0x000000, 0x200000, NO_DUMP )
-	ROM_LOAD( "u19", 0x200000, 0x200000, NO_DUMP )
+	ROM_REGION( 0x400000, "ss9804", 0 )
+	ROM_LOAD( "u19", 0x000000, 0x200000, CRC(62f8da86) SHA1(ee01ddf05a2469b1dad7aef3c98d9d07d5cbc096) )
+	ROM_LOAD( "u18", 0x200000, 0x200000, CRC(f92030de) SHA1(1faf49973617de53630b9f9f568f55578a4554c2) )
 ROM_END
 
 } // anonymous namespace
